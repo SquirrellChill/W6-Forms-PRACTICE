@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(#7db3bd, #e2f2ef);
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+        margin: 0;
+    }
+
+    .box {
+        width: 700px;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    label {
+        color: #2ebd98;
+        font-weight: bold;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #dcdcdc;
+        border-radius: 5px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        height: 90px;
+        resize: none;
+    }
+
+    .row {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 5px;
+    }
+
+    .col {
+        flex: 1;
+    }
+
+    .option-group {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .option-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 14px;
+    }
+
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+    }
+    .option-item label {
+        color: #000;
+        font-weight: normal;
+        cursor: pointer;
+    }
+
+    .range-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .range-value {
+        background: #2ebd98;
+        padding: 5px 12px;
+        border-radius: 5px;
+        color: white;
+        font-weight: bold;
+    }
+
+    .btn {
+        margin-top: 2px;
+        width: 100px;
+        padding: 12px;
+        background: #2ebd98;
+        color: white;
+        border: none;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        float: right;
+    }
+
+    .btn:hover {
+        background: #27a684;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Create Account</h1>
+    <div class="row">
+        <div class="col">
+            <label>First name *</label>
+            <input type="text" placeholder="enter your first name">
+        </div>
+        <div class="col">
+            <label>Last name</label>
+            <input type="text" placeholder="enter your last name">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <label>Email*</label>
+            <input type="email" placeholder="enter your email">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <label>Password *</label>
+            <input type="password" placeholder="enter your password">
+        </div>
+        <div class="col">
+            <label>Confirm Password *</label>
+            <input type="password" placeholder="enter your password again">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <label>Gender:</label>
+            <div class="option-group">
+                <div class="option-item">
+                    <input type="radio" name="gender" id="male" value="male">
+                    <label for="male">Male</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="gender" id="female" value="female">
+                    <label for="female">Female</label>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <label>Hobbies</label>
+            <div class="option-group">
+                <div class="option-item">
+                    <input type="checkbox" id="music">
+                    <label for="music">Music</label>
+                </div>
+                <div class="option-item">
+                    <input type="checkbox" id="sports">
+                    <label for="sports">Sports</label>
+                </div>
+                <div class="option-item">
+                    <input type="checkbox" id="travel">
+                    <label for="travel">Travel</label>
+                </div>
+                <div class="option-item">
+                    <input type="checkbox" id="movies">
+                    <label for="movies">Movies</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <label>Source of Income</label>
+            <select>
+                <option>Employed</option>
+                <option>Business</option>
+            </select>
+        </div>
+        <div class="col">
+            <label>Income</label>
+            <div class="range-row">
+                <input type="range" min="0" max="50000" value="20000" id="rangeInput">
+                <div class="range-value" id="rangeValue">20K</div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <label>Upload Profile Picture</label>
+            <input type="file">
+        </div>
+
+        <div class="col">
+            <label>Age</label>
+            <input type="number" min="0" max="100">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <label>Bio</label>
+            <textarea></textarea>
+        </div>
+    </div>
+    <button class="btn">Create</button>
+</div>
+<script>
+    let range = document.getElementById("rangeInput");
+    let output = document.getElementById("rangeValue");
+
+    range.oninput = function () {
+        output.innerHTML = Math.round(this.value/1000) + "K";
+    }
+</script>
+</body>
+</html>
